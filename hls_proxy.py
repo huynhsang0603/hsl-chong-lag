@@ -151,6 +151,10 @@ async def init_app():
     return app
 
 
+import logging
+logging.basicConfig(level=logging.INFO)
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8888))
-    web.run_app(init_app(), host="0.0.0.0", port=port)
+    web.run_app(init_app(), host="0.0.0.0", port=port, access_log=logging.getLogger("aiohttp.access"))
+
